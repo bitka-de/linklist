@@ -1,0 +1,28 @@
+# Sicherheitsregeln für Upload-Ordner
+# Verhindert die Ausführung von PHP-Dateien
+
+# PHP-Ausführung deaktivieren
+php_flag engine off
+
+# Nur bestimmte Dateitypen erlauben
+<FilesMatch "\.(?i:jpe?g|png|gif|webp)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|pl|py|jsp|asp|sh|cgi)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Verzeichnis-Auflistung deaktivieren
+Options -Indexes
+
+# Cache-Einstellungen für Bilder
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+</IfModule>
